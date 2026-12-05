@@ -240,7 +240,7 @@ def sigma_pi_Geant4(Tp):
 	Tp - is the proton kinetic energy in the LAB frame in [GeV]
 	XS_pi0 - is the pi0 production cross section in [mb]
 	"""
-    return sigma_1_pi(Tp) + sigma_2_pi(Tp) + sigma_inel(Tp)*multip_pi0_Geant4(Tp)
+    return sigma_1pi(Tp) + sigma_2pi(Tp) + sigma_inel(Tp)*multip_pi0_Geant4(Tp)
 
 ############################ 
 def sigma_pi_Pythia8(Tp):
@@ -252,7 +252,7 @@ def sigma_pi_Pythia8(Tp):
 	Tp - is the proton kinetic energy in the LAB frame in [GeV]
 	XS_pi0 - is the pi0 production cross section in [mb]
 	"""
-    return sigma_1_pi(Tp) + sigma_2_pi(Tp) + sigma_inel(Tp)*multip_pi0_Pythia8(Tp)
+    return sigma_1pi(Tp) + sigma_2pi(Tp) + sigma_inel(Tp)*multip_pi0_Pythia8(Tp)
 
 ############################ 
 def sigma_pi_SIBYLL(Tp):
@@ -264,7 +264,7 @@ def sigma_pi_SIBYLL(Tp):
 	Tp - is the proton kinetic energy in the LAB frame in [GeV]
 	XS_pi0 - is the pi0 production cross section in [mb]
 	"""
-    return sigma_1_pi(Tp) + sigma_2_pi(Tp) + sigma_inel(Tp)*multip_pi0_SIBYLL(Tp)
+    return sigma_1pi(Tp) + sigma_2pi(Tp) + sigma_inel(Tp)*multip_pi0_SIBYLL(Tp)
     
 ############################ 
 def sigma_pi_QGSJET(Tp):
@@ -276,7 +276,7 @@ def sigma_pi_QGSJET(Tp):
 	Tp - is the proton kinetic energy in the LAB frame in [GeV]
 	XS_pi0 - is the pi0 production cross section in [mb]
 	"""
-    return sigma_1_pi(Tp) + sigma_2_pi(Tp) + sigma_inel(Tp)*multip_pi0_QGSJET(Tp)
+    return sigma_1pi(Tp) + sigma_2pi(Tp) + sigma_inel(Tp)*multip_pi0_QGSJET(Tp)
 
 ############################
 def Amax_Geant4(Tp):
@@ -294,7 +294,7 @@ def Amax_Geant4(Tp):
     if Tp <= Tp_th:
         Amax = 0.0
     elif (Tp > Tp_th) and (Tp < 1.0):
-        Amax = 5.9*sigma_pi_Geant4(Tp)/E_pi_max_LAB(Tp)
+        Amax = 5.9*sigma_pi_Geant4(Tp)/Epi0_max_LAB(Tp)
     elif (Tp >= 1.0) and (Tp < 5.0):
         b_1 =  9.53
         b_2 = -0.52
