@@ -95,7 +95,7 @@ double XS_1pi(double Tp){
     	double sigma_0   = 7.66e-3;// mb
     	double s, sqrts, X, eta, g_RES, K_RES, f_BW, XS1pi;
 
-        if ((Tp <= Tp_th) && (Tp > 2.0)){XS1pi = 0.0;} // mb
+        if ((Tp <= Tp_th) || (Tp > 2.0)){XS1pi = 0.0;} // mb
         else {
             s = 2.0*m_p*(Tp + 2.0*m_p);
             sqrts = sqrt(s);
@@ -123,7 +123,7 @@ double XS_2pi(double Tp){
 	//sigma_2_pi - is the sum of the pi0 cross sections from the above channels in [mb]
 	//
 	double XS2pi;
-	if ((Tp < 0.56) && (Tp > 2.0)){XS2pi = 0.0;}
+	if ((Tp < 0.56) || (Tp > 2.0)){XS2pi = 0.0;}
 	else {
 	    XS2pi =  5.7/(1.0 + exp(-9.3*(Tp-1.4))); //mb
 	}      
